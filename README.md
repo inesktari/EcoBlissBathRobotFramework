@@ -6,6 +6,16 @@ Ce dépôt présente mon travail avec **Robot Framework**, **SeleniumLibrary** e
 
 **Objectif :** automatiser les parcours critiques, vérifier les règles métier, détecter les régressions et documenter les anomalies.
 
+## Origine du projet et périmètre
+
+L'application EcoBlissBath (dossiers `backend/` et `frontend/`) a été fournie par OpenClassrooms dans le cadre de la formation. Elle sert uniquement de support de test : ses clés, mots de passe et fichiers de configuration sont des données de démonstration, sans lien avec un environnement réel.
+
+**Mon travail personnel se trouve dans :**
+- `tests/` : les scénarios automatisés UI et API
+- `resources/` : les mots-clés réutilisables, les locators et les variables
+
+Ce projet reprend un exercice déjà réalisé avec Cypress pendant ma formation, que j'ai ici entièrement refait avec Robot Framework.
+
 ## Technologies
 
 **Robot Framework** · **Python** · **SeleniumLibrary** · **RequestsLibrary** · **Docker** · **Git / GitHub**
