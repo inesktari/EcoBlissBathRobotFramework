@@ -2,40 +2,41 @@
 Documentation    Reusable keywords for EcoBlissBath API tests
 Library    RequestsLibrary
 Library    Collections
+Resource    variables.resource
 
 *** Keywords ***
 Get All Products
     [Documentation]    Retrieve all products from the API
-    ${response}=    GET    http://localhost:8081/products    expected_status=200
+    ${response}=    GET   ${API_URL}/products    expected_status=200
     RETURN    ${response}
 
 Get Random Products
     [Documentation]    Retrieve random products from the API
-    ${response}=    GET    http://localhost:8081/products/random    expected_status=200
+    ${response}=    GET    ${API_URL}/products/random    expected_status=200
     RETURN    ${response}
 
 Get Product By ID
     [Documentation]    Retrieve a product by its ID and verify the expected HTTP status
     [Arguments]    ${product_id}    ${expected_status}=200
-    ${response}=    GET    http://localhost:8081/products/${product_id}    expected_status=${expected_status}
+    ${response}=    GET    ${API_URL}/products/${product_id}    expected_status=${expected_status}
     RETURN    ${response}
 
 Login With Valid Credentials
     [Documentation]    Authenticate a user with valid credentials
-    ${body}=    Create Dictionary    username=test2@test.fr    password=testtest
-    ${response}=    POST    http://localhost:8081/login    json=${body}    expected_status=200
+    ${body}=    Create Dictionary    username=${USERNAME}    password=${PASSWORD}
+    ${response}=    POST    ${API_URL}/login    json=${body}    expected_status=200
     RETURN    ${response}
 
 Login With Invalid Credentials
     [Documentation]    Attempt authentication with invalid credentials
     ${body}=    Create Dictionary    username=invalid@example.com    password=wrongpassword
-    ${response}=    POST    http://localhost:8081/login    json=${body}    expected_status=401
+    ${response}=    POST    ${API_URL}/login    json=${body}    expected_status=401
     RETURN    ${response}
 
 Login With Invalid JSON
     [Documentation]    Send malformed JSON to the login endpoint
     ${headers}=    Create Dictionary    Content-Type=application/json
-    ${response}=    POST    http://localhost:8081/login    data={"username":    headers=${headers}    expected_status=400
+    ${response}=    POST    ${API_URL}/login    data={"username":    headers=${headers}    expected_status=400
     RETURN    ${response}
 
 Get Current Order
@@ -43,7 +44,7 @@ Get Current Order
     ${login_response}=    Login With Valid Credentials
     ${token}=    Set Variable    ${login_response.json()}[token]
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}
-    ${response}=    GET    http://localhost:8081/orders    headers=${headers}    expected_status=anything
+    ${response}=    GET    ${API_URL}/orders    headers=${headers}    expected_status=anything
     RETURN    ${response}
 
 Get Current User
@@ -51,17 +52,17 @@ Get Current User
     ${login_response}=    Login With Valid Credentials
     ${token}=    Set Variable    ${login_response.json()}[token]
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}
-    ${response}=    GET    http://localhost:8081/me    headers=${headers}    expected_status=200
+    ${response}=    GET    ${API_URL}/me    headers=${headers}    expected_status=200
     RETURN    ${response}
 
 Get Current User Without Authentication
     [Documentation]    Retrieve the current user without an authentication token.
-    ${response}=    GET    http://localhost:8081/me    expected_status=anything
+    ${response}=    GET    ${API_URL}/me    expected_status=anything
     RETURN    ${response}
 
 Get All Reviews
     [Documentation]    Retrieve all reviews from the API
-    ${response}=    GET    http://localhost:8081/reviews    expected_status=200
+    ${response}=    GET    ${API_URL}/reviews    expected_status=200
     RETURN    ${response}
 
 Validate Product Structure
@@ -77,7 +78,7 @@ Validate Product Structure
 Register With Invalid JSON
     [Documentation]    Send malformed JSON to the registration endpoint.
     ${headers}=    Create Dictionary    Content-Type=application/json
-    ${response}=    POST    http://localhost:8081/register    data={"email":    headers=${headers}    expected_status=400
+    ${response}=    POST    ${API_URL}/register    data={"email":    headers=${headers}    expected_status=400
     RETURN    ${response}
 
 Register With Valid Data
@@ -90,7 +91,7 @@ Register With Valid Data
     ...    firstname=Robot
     ...    lastname=Framework
     ...    plainPassword=${passwords}
-    ${response}=    POST    http://localhost:8081/register    json=${user}    expected_status=200
+    ${response}=    POST    ${API_URL}/register    json=${user}    expected_status=200
     RETURN    ${response}    ${email}
 
 Create Review With Invalid JSON
@@ -98,7 +99,7 @@ Create Review With Invalid JSON
     ${login_response}=    Login With Valid Credentials
     ${token}=    Set Variable    ${login_response.json()}[token]
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}    Content-Type=application/json
-    ${response}=    POST    http://localhost:8081/reviews    data={"title":    headers=${headers}    expected_status=400
+    ${response}=    POST    ${API_URL}/reviews    data={"title":    headers=${headers}    expected_status=400
     RETURN    ${response}
 
 Create Review With Valid Data
@@ -112,7 +113,7 @@ Create Review With Valid Data
     ...    comment=${comment}
     ...    rating=5
     
-    ${response}=    POST    http://localhost:8081/reviews    json=${review}    headers=${headers}    expected_status=${expected_status}
+    ${response}=    POST    ${API_URL}/reviews    json=${review}    headers=${headers}    expected_status=${expected_status}
     RETURN    ${response}
 
 Create Review With Invalid Rating Type
@@ -125,7 +126,7 @@ Create Review With Invalid Rating Type
     ...    title=Invalid Rating Test
     ...    comment=Testing invalid rating type
     ...    rating=${invalid_rating}
-    ${response}=    POST    http://localhost:8081/reviews
+    ${response}=    POST    ${API_URL}/reviews
     ...    json=${review}
     ...    headers=${headers}
     ...    expected_status=anything
@@ -142,7 +143,7 @@ Validate Current Order
     ...    address=10 Test Street
     ...    zipCode=75001
     ...    city=Paris
-    ${response}=    POST    http://localhost:8081/orders    json=${order_data}    headers=${headers}    expected_status=200
+    ${response}=    POST    ${API_URL}/orders    json=${order_data}    headers=${headers}    expected_status=200
     RETURN    ${response}
 
 Validate Order Without Authentication
@@ -153,7 +154,7 @@ Validate Order Without Authentication
     ...    address=10 Test Street
     ...    zipCode=75001
     ...    city=Paris
-    ${response}=    POST    http://localhost:8081/orders    json=${order_data}    expected_status=anything
+    ${response}=    POST   ${API_URL}/orders    json=${order_data}    expected_status=anything
     RETURN    ${response}
 
 Add Product To Current Order
@@ -171,7 +172,7 @@ Add Product To Current Order
 
     ${quantity}=    Convert To Integer    ${quantity}
     ${order_line}=    Create Dictionary    product=${product_id}    quantity=${quantity}
-    ${response}=    PUT    http://localhost:8081/orders/add    json=${order_line}    headers=${headers}    expected_status=${expected_status}
+    ${response}=    PUT    ${API_URL}/orders/add    json=${order_line}    headers=${headers}    expected_status=${expected_status}
     RETURN    ${response}
 
 Change Order Line Quantity
@@ -182,7 +183,7 @@ Change Order Line Quantity
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}
     ${quantity}=    Convert To Integer    ${quantity}
     ${body}=    Create Dictionary    quantity=${quantity}    
-    ${response}=    PUT    http://localhost:8081/orders/${line_id}/change-quantity    json=${body}    headers=${headers}    expected_status=${expected_status}
+    ${response}=    PUT    ${API_URL}/orders/${line_id}/change-quantity    json=${body}    headers=${headers}    expected_status=${expected_status}
     RETURN    ${response}
 
 Delete Order Line
@@ -191,7 +192,7 @@ Delete Order Line
     ${login_response}=    Login With Valid Credentials
     ${token}=    Set Variable    ${login_response.json()}[token]
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}
-    ${response}=    DELETE    http://localhost:8081/orders/${line_id}/delete    headers=${headers}    expected_status=${expected_status}
+    ${response}=    DELETE    ${API_URL}/orders/${line_id}/delete    headers=${headers}    expected_status=${expected_status}
     RETURN    ${response}
 
 
@@ -227,14 +228,14 @@ Get Current Order For New User
     ...    username=${email}
     ...    password=RobotTest123!
 
-    ${login_response}=    POST    http://localhost:8081/login
+    ${login_response}=    POST    ${API_URL}/login
     ...    json=${credentials}
     ...    expected_status=200
 
     ${token}=    Set Variable    ${login_response.json()}[token]
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}
 
-    ${response}=    GET    http://localhost:8081/orders
+    ${response}=    GET    ${API_URL}/orders
     ...    headers=${headers}
     ...    expected_status=anything
 

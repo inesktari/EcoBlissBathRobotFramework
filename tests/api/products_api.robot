@@ -1,12 +1,8 @@
-
 *** Settings ***
 Documentation    API tests for EcoBlissBath products
 Library    RequestsLibrary
 Library    Collections
 Resource    ../../resources/api_keywords.resource
-
-*** Variables ***
-${API_URL}    http://localhost:8081
 
 *** Test Cases ***
 Get Products Returns Status 200
