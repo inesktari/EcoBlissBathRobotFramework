@@ -37,7 +37,7 @@ Out Of Stock Products Cannot Be Added To Cart
         ${stock_text}=    Get Text    ${PRODUCT_STOCK}
         ${stock}=    Evaluate    int($stock_text.split()[0])
 
-        Log To Console    Product: ${product_name} | Stock: ${stock}
+        Log    Product: ${product_name} | Stock: ${stock}
 
         IF    ${stock} <= 0
             ${enabled}=    Run Keyword And Return Status

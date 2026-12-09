@@ -35,7 +35,6 @@ Validate Order Without Authentication Returns Status 401
     [Documentation]    Verify that an unauthenticated user cannot validate an order.
     [Tags]    known_issue    issue_6
     ${response}=    Validate Order Without Authentication
-    Log To Console    Actual HTTP status: ${response.status_code}
     Should Be Equal As Integers    ${response.status_code}    401
 
 Change Order Line Quantity Returns Status 200
@@ -113,11 +112,9 @@ Add Product With Quantity Above 20 Returns Client Error
     [Tags]    known_issue    issue_7
     ${product_id}=    Get Product ID Not In Current Order
     ${response}=    Add Product To Current Order    ${product_id}    21    anything
-    Log To Console    Actual HTTP status: ${response.status_code}
     Should Be True    ${response.status_code} in [400, 422]
 
 Get Current Order For New User Returns Status 404
     [Documentation]    Verify that a newly registered user has no current order.
     ${response}=    Get Current Order For New User
-    Log To Console    Actual HTTP status: ${response.status_code}
     Should Be Equal As Integers    ${response.status_code}    404
