@@ -53,10 +53,20 @@ L'application doit être démarrée :
 docker compose up --build
 ```
 
-Installer les bibliothèques Python :
+Créer un environnement virtuel, l'activer, puis installer les dépendances :
 ```bash
-python -m pip install robotframework robotframework-seleniumlibrary robotframework-requests
+python -m venv .venv
+.venv\Scripts\activate        # Windows (macOS / Linux : source .venv/bin/activate)
+python -m pip install -r requirements.txt
 ```
+
+### Choix du navigateur
+
+Par défaut, les tests utilisent **Microsoft Edge**. Pour en utiliser un autre, ajouter `--variable BROWSER:<navigateur>` :
+```bash
+python -m robot --variable BROWSER:chrome --include smoke --exclude known_issue tests/
+```
+Valeurs possibles : `edge`, `chrome`, `firefox`, `headlesschrome` (Chrome sans fenêtre, utile pour l'intégration continue).
 
 **Application :** http://localhost:8080/  
 **Documentation API :** http://localhost:8081/api/doc/

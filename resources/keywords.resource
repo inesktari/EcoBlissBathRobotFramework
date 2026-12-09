@@ -7,9 +7,22 @@ Resource            ../resources/locators.resource
 
 
 *** Keywords ***
+Open Test Browser
+    [Documentation]    Opens the configured browser, with password manager popups disabled
+    [Arguments]    ${url}
+    ${browser}=    Evaluate    $BROWSER.lower()
+    IF    $browser in ['chrome', 'headlesschrome']
+        ${chrome_options}=    Set Variable    add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False, "profile.password_manager_leak_detection": False})
+        Open Browser    ${url}    ${BROWSER}    options=${chrome_options}
+    ELSE IF    $browser == 'firefox'
+        Open Browser    ${url}    ${BROWSER}    options=set_preference("signon.rememberSignons", False)
+    ELSE
+        Open Browser    ${url}    ${BROWSER}
+    END
+
 Open EcoBlissBath Website
     [Documentation]    Opens EcoBlissBath website in the configured browser
-    Open Browser    ${URL}    ${BROWSER}
+    Open Test Browser    ${URL}
     Maximize Browser Window
 
 Close Browser Session
@@ -106,7 +119,7 @@ Open Cart
 
 Open Login Page
     [Documentation]    Navigate to the login page
-    Open Browser    ${URL}#/login    ${BROWSER}
+    Open Test Browser    ${URL}#/login
     Maximize Browser Window
 
 Go To Login Page
