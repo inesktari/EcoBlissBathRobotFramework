@@ -138,19 +138,18 @@ Verify Product Quantity In Cart
     Wait Until Element Is Visible    ${CART_PRODUCT_QUANTITY}    ${TIMEOUT}
     Textfield Value Should Be    ${CART_PRODUCT_QUANTITY}    1
 
-Cart State Should Be Stable
-    [Documentation]    Verifies that cart line count remains stable while the cart finishes loading
-    ${first_count}=    Get Element Count    ${CART_LINE}
-    Sleep    700ms
-    ${second_count}=    Get Element Count    ${CART_LINE}
-    Should Be Equal As Integers    ${first_count}    ${second_count}
+Cart Should Be Loaded
+    [Documentation]    Verifies that the cart has finished loading: either product lines or the empty message are displayed
+    ${has_lines}=    Run Keyword And Return Status    Element Should Be Visible    ${CART_LINE}
+    ${is_empty}=    Run Keyword And Return Status    Element Should Be Visible    ${EMPTY_CART_SECTION}
+    Should Be True    ${has_lines} or ${is_empty}    msg=The cart is neither showing product lines nor the empty message
 
 Clear Shopping Cart
     [Documentation]    Removes all products from the shopping cart
     Wait Until Keyword Succeeds
     ...    ${TIMEOUT}
     ...    500ms
-    ...    Cart State Should Be Stable
+    ...    Cart Should Be Loaded
 
     ${delete_count}=    Get Element Count    ${CART_DELETE_BUTTON}
 
