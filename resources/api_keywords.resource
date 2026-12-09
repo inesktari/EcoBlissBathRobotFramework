@@ -39,19 +39,22 @@ Login With Invalid JSON
     ${response}=    POST    ${API_URL}/login    data={"username":    headers=${headers}    expected_status=400
     RETURN    ${response}
 
-Get Current Order
-    [Documentation]    Retrieve the current user's order using Bearer authentication
+Get Auth Headers
+    [Documentation]    Log in with the default test user and return the Bearer authorization headers
     ${login_response}=    Login With Valid Credentials
     ${token}=    Set Variable    ${login_response.json()}[token]
     ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    RETURN    ${headers}
+
+Get Current Order
+    [Documentation]    Retrieve the current user's order using Bearer authentication
+    ${headers}=    Get Auth Headers
     ${response}=    GET    ${API_URL}/orders    headers=${headers}    expected_status=anything
     RETURN    ${response}
 
 Get Current User
     [Documentation]    Retrieve the authenticated user's information
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${response}=    GET    ${API_URL}/me    headers=${headers}    expected_status=200
     RETURN    ${response}
 
@@ -96,18 +99,15 @@ Register With Valid Data
 
 Create Review With Invalid JSON
     [Documentation]    Verify that malformed review JSON is rejected for an authenticated user.
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}    Content-Type=application/json
-    ${response}=    POST    ${API_URL}/reviews    data={"title":    headers=${headers}    expected_status=400
+    ${headers}=    Get Auth Headers
+    Set To Dictionary    ${headers}    Content-Type=application/json
+    ${response}=    POST    ${API_URL}/reviews    data={\"title\":    headers=${headers}    expected_status=400
     RETURN    ${response}
 
 Create Review With Valid Data
     [Documentation]    Create a review using an authenticated user.
     [Arguments]    ${title}=Robot Framework Review    ${comment}=Automated API test review.    ${expected_status}=200
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${review}=    Create Dictionary
     ...    title=${title}
     ...    comment=${comment}
@@ -118,9 +118,7 @@ Create Review With Valid Data
 
 Create Review With Invalid Rating Type
     [Documentation]    Sends a review with an invalid rating data type.
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${invalid_rating}=    Create Dictionary    value=5
     ${review}=    Create Dictionary
     ...    title=Invalid Rating Test
@@ -134,9 +132,7 @@ Create Review With Invalid Rating Type
     
 Validate Current Order
     [Documentation]    Validate the current order for an authenticated user.
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${order_data}=    Create Dictionary
     ...    firstname=Robot
     ...    lastname=Framework
@@ -160,9 +156,7 @@ Validate Order Without Authentication
 Add Product To Current Order
     [Documentation]    Add one product to the authenticated user's current order.
     [Arguments]    ${requested_product_id}=${NONE}    ${quantity}=1    ${expected_status}=200
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${products_response}=    Get All Products
     ${products}=    Set Variable    ${products_response.json()}
     ${product_id}=    Set Variable    ${products}[0][id]
@@ -178,9 +172,7 @@ Add Product To Current Order
 Change Order Line Quantity
     [Documentation]    Change the quantity of an existing order line.
     [Arguments]    ${line_id}    ${quantity}    ${expected_status}=200
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${quantity}=    Convert To Integer    ${quantity}
     ${body}=    Create Dictionary    quantity=${quantity}    
     ${response}=    PUT    ${API_URL}/orders/${line_id}/change-quantity    json=${body}    headers=${headers}    expected_status=${expected_status}
@@ -189,9 +181,7 @@ Change Order Line Quantity
 Delete Order Line
     [Documentation]    Delete an order line from the authenticated user's current order.
     [Arguments]    ${line_id}    ${expected_status}=200
-    ${login_response}=    Login With Valid Credentials
-    ${token}=    Set Variable    ${login_response.json()}[token]
-    ${headers}=    Create Dictionary    Authorization=Bearer ${token}
+    ${headers}=    Get Auth Headers
     ${response}=    DELETE    ${API_URL}/orders/${line_id}/delete    headers=${headers}    expected_status=${expected_status}
     RETURN    ${response}
 
