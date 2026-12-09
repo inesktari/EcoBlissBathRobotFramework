@@ -19,7 +19,7 @@ User Cannot Login With Invalid Password
     [Documentation]    Verify that an error message is displayed when the password is incorrect.
     Open Login Page
     Input Username
-    Input Text    id=password    wrongpassword
+    Input Password    wrongpassword
     Submit Login
     Verify Invalid Login Error Message
     Verify Login Field Labels Have Error Class
@@ -45,8 +45,8 @@ User Can Logout From Cart
 Login Page Displays Essential Elements
     [Documentation]    Verify that the login form and its essential elements are visible.
     Open Login Page
-    Element Should Be Visible    css:[data-cy="login-form"]
-    Element Should Be Visible    css:[data-cy="login-input-username"]
-    Element Should Be Visible    css:[data-cy="login-input-password"]
-    Element Should Be Visible    css:[data-cy="login-submit"]
-    Element Should Be Visible    css:[data-cy="login-form"] a[href="#/register"]
+    Element Should Be Visible    ${LOGIN_FORM}
+    Element Should Be Visible    ${LOGIN_USERNAME_INPUT}
+    Element Should Be Visible    ${LOGIN_PASSWORD_INPUT}
+    Element Should Be Visible    ${LOGIN_SUBMIT_BUTTON}
+    Element Should Be Visible    ${LOGIN_REGISTER_LINK}

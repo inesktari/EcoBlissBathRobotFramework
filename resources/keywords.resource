@@ -115,18 +115,19 @@ Go To Login Page
 
 Input Username
     [Documentation]    Input valid username into login form
-    Wait Until Element Is Visible    id=username
-    Input Text    id=username    ${USERNAME}
+    Wait Until Element Is Visible    ${LOGIN_USERNAME_INPUT}    ${TIMEOUT}
+    Input Text    ${LOGIN_USERNAME_INPUT}    ${USERNAME}
 
 Input Password
-    [Documentation]    Input valid password into login form
-    Wait Until Element Is Visible    id=password
-    Input Text    id=password    ${PASSWORD}
+    [Documentation]    Input the given password into login form (valid password by default)
+    [Arguments]    ${password}=${PASSWORD}
+    Wait Until Element Is Visible    ${LOGIN_PASSWORD_INPUT}    ${TIMEOUT}
+    Input Text    ${LOGIN_PASSWORD_INPUT}    ${password}
 
 Submit Login
     [Documentation]    Click the login submit button
-    Wait Until Element Is Visible    xpath=//button[@data-cy='login-submit']
-    Click Element    xpath=//button[@data-cy='login-submit']
+    Wait Until Element Is Visible    ${LOGIN_SUBMIT_BUTTON}    ${TIMEOUT}
+    Click Element    ${LOGIN_SUBMIT_BUTTON}
 
 Verify Product Is In Cart
     [Documentation]    Verifies that a product is displayed in the shopping cart
