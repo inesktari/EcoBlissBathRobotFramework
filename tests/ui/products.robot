@@ -18,22 +18,22 @@ Out Of Stock Products Cannot Be Added To Cart
     [Tags]    known_issue    issue_3
     [Documentation]    Verify that the Add to Cart button is disabled for every product with zero or negative stock.
     Go To    ${URL}/#/products
-    Wait Until Element Is Visible    css:.list-products article.mini-product    ${TIMEOUT}
+    Wait Until Element Is Visible    ${PRODUCT_LIST_ITEM}    ${TIMEOUT}
 
-    @{product_links}=    Get WebElements    css:.list-products article.mini-product [data-cy="product-link"]
+    @{product_links}=    Get WebElements    ${PRODUCT_LIST_LINK}
     ${count}=    Get Length    ${product_links}
     Should Be True    ${count} > 0
     @{problematic_products}=    Create List
 
     FOR    ${index}    IN RANGE    ${count}
         Go To    ${URL}/#/products
-        Wait Until Element Is Visible    css:.list-products article.mini-product    ${TIMEOUT}
+        Wait Until Element Is Visible    ${PRODUCT_LIST_ITEM}    ${TIMEOUT}
 
-        @{links}=    Get WebElements    css:.list-products article.mini-product [data-cy="product-link"]
+        @{links}=    Get WebElements    ${PRODUCT_LIST_LINK}
         Click Element    ${links}[${index}]
 
         Wait Until Element Is Visible    ${PRODUCT_STOCK}    ${TIMEOUT}
-        ${product_name}=    Get Text    css:[data-cy="detail-product-name"]
+        ${product_name}=    Get Text    ${PRODUCT_DETAIL_NAME}
         ${stock_text}=    Get Text    ${PRODUCT_STOCK}
         ${stock}=    Evaluate    int($stock_text.split()[0])
 
@@ -80,10 +80,10 @@ User Cannot Add Zero Quantity To Cart
 Product Details Page Displays Essential Elements
     [Documentation]    Verify that essential product details are visible.
     ${product_name}    ${product_url}=    Open First Available Product
-    Wait Until Element Is Visible    css:[data-cy="detail-product-name"]    ${TIMEOUT}
-    Element Should Be Visible    css:[data-cy="detail-product-img"]
-    Element Should Be Visible    css:[data-cy="detail-product-description"]
-    Element Should Be Visible    css:[data-cy="detail-product-price"]
+    Wait Until Element Is Visible    ${PRODUCT_DETAIL_NAME}    ${TIMEOUT}
+    Element Should Be Visible    ${PRODUCT_DETAIL_IMAGE}
+    Element Should Be Visible    ${PRODUCT_DETAIL_DESCRIPTION}
+    Element Should Be Visible    ${PRODUCT_DETAIL_PRICE}
     Element Should Be Visible    ${PRODUCT_STOCK}
     Element Should Be Visible    ${PRODUCT_QUANTITY}
     Element Should Be Visible    ${ADD_TO_CART_BUTTON}

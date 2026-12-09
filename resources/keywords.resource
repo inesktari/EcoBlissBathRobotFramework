@@ -311,15 +311,15 @@ Verify Order Is Rejected With Invalid Zip Code
 Open First Available Product
     [Documentation]    Opens the first catalog product with positive stock.
     Go To    ${URL}/#/products
-    Wait Until Element Is Visible    css:.list-products article.mini-product    ${TIMEOUT}
+    Wait Until Element Is Visible    ${PRODUCT_LIST_ITEM}    ${TIMEOUT}
 
-    ${count}=    Get Element Count    css:.list-products article.mini-product [data-cy="product-link"]
+    ${count}=    Get Element Count    ${PRODUCT_LIST_LINK}
 
     FOR    ${index}    IN RANGE    ${count}
         Go To    ${URL}/#/products
-        Wait Until Element Is Visible    css:.list-products article.mini-product    ${TIMEOUT}
+        Wait Until Element Is Visible    ${PRODUCT_LIST_ITEM}    ${TIMEOUT}
 
-        @{links}=    Get WebElements    css:.list-products article.mini-product [data-cy="product-link"]
+        @{links}=    Get WebElements    ${PRODUCT_LIST_LINK}
         Click Element    ${links}[${index}]
 
         Wait Until Element Is Visible    ${PRODUCT_STOCK}    ${TIMEOUT}
@@ -327,7 +327,7 @@ Open First Available Product
         ${stock}=    Evaluate    int($stock_text.split()[0])
 
         IF    ${stock} > 0
-            ${product_name}=    Get Text    css:[data-cy="detail-product-name"]
+            ${product_name}=    Get Text    ${PRODUCT_DETAIL_NAME}
             ${product_url}=    Get Location
             RETURN    ${product_name}    ${product_url}
         END
@@ -364,26 +364,26 @@ Add Another Available Product To Cart
     [Documentation]    Adds an available product different from the first one.
     [Arguments]    ${first_product_name}
 
-    Wait Until Element Is Visible    css:[data-cy="nav-link-products"]    ${TIMEOUT}
-    Click Element    css:[data-cy="nav-link-products"]
+    Wait Until Element Is Visible    ${NAV_PRODUCTS_LINK}    ${TIMEOUT}
+    Click Element    ${NAV_PRODUCTS_LINK}
 
     Wait Until Element Is Visible    css:body    ${TIMEOUT}
 
-    Wait Until Element Is Visible    css:.list-products article.mini-product    ${TIMEOUT}
+    Wait Until Element Is Visible    ${PRODUCT_LIST_ITEM}    ${TIMEOUT}
 
-    ${count}=    Get Element Count    css:.list-products article.mini-product [data-cy="product-link"]
+    ${count}=    Get Element Count    ${PRODUCT_LIST_LINK}
 
     FOR    ${index}    IN RANGE    ${count}
         Go To    ${URL}/#/products
-        Wait Until Element Is Visible    css:.list-products article.mini-product    ${TIMEOUT}
+        Wait Until Element Is Visible    ${PRODUCT_LIST_ITEM}    ${TIMEOUT}
 
-        @{links}=    Get WebElements    css:.list-products article.mini-product [data-cy="product-link"]
+        @{links}=    Get WebElements    ${PRODUCT_LIST_LINK}
         Click Element    ${links}[${index}]
 
         Wait Until Element Is Visible    ${PRODUCT_STOCK}    ${TIMEOUT}
         ${stock_text}=    Get Text    ${PRODUCT_STOCK}
         ${stock}=    Evaluate    int($stock_text.split()[0])
-        ${product_name}=    Get Text    css:[data-cy="detail-product-name"]
+        ${product_name}=    Get Text    ${PRODUCT_DETAIL_NAME}
 
         IF    ${stock} > 0 and $product_name != $first_product_name
             Wait Until Element Is Visible    ${ADD_TO_CART_BUTTON}    ${TIMEOUT}

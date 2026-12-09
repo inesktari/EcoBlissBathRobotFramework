@@ -16,15 +16,15 @@ Homepage Displays Essential Elements
     [Documentation]    Verify that essential homepage elements are visible.
     Open EcoBlissBath Website
     Element Should Be Visible    ${HOME_LOGO}
-    Element Should Be Visible    css:[data-cy="nav-link-products"]
-    Element Should Be Visible    css:[data-cy="nav-link-reviews"]
-    Element Should Be Visible    css:app-home h1
-    Element Should Be Visible    css:app-home header button
+    Element Should Be Visible    ${NAV_PRODUCTS_LINK}
+    Element Should Be Visible    ${NAV_REVIEWS_LINK}
+    Element Should Be Visible    ${HOME_HEADING}
+    Element Should Be Visible    ${HOME_BROWSE_PRODUCTS_BUTTON}
     Wait Until Element Is Visible    ${PRODUCT_CARD}    ${TIMEOUT}
-    Element Should Be Visible    css:[data-cy="product-home-name"]
-    Element Should Be Visible    css:[data-cy="product-home-price"]
+    Element Should Be Visible    ${PRODUCT_HOME_NAME}
+    Element Should Be Visible    ${PRODUCT_HOME_PRICE}
     Element Should Be Visible    ${PRODUCT_DETAILS_LINK}
-    Element Should Be Visible    css:#main-footer
+    Element Should Be Visible    ${FOOTER}
     Element Should Not Be Visible    ${CART_ICON}
     Element Should Not Be Visible    ${LOGOUT_LINK}
 

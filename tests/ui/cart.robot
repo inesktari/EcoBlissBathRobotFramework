@@ -70,7 +70,7 @@ Logged In User Can Access Checkout
 Cart Total Equals Sum Of Two Different Products
     [Documentation]    Verify the cart total for two distinct products.
     Open First Available Product
-    ${first_product_name}=    Get Text    css:[data-cy="detail-product-name"]
+    ${first_product_name}=    Get Text    ${PRODUCT_DETAIL_NAME}
     Click Button    ${ADD_TO_CART_BUTTON}
 
     ${second_product_name}=    Add Another Available Product To Cart    ${first_product_name}
