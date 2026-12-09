@@ -168,6 +168,7 @@ Clear Shopping Cart
     ${delete_count}=    Get Element Count    ${CART_DELETE_BUTTON}
 
     WHILE    ${delete_count} > 0
+        Wait Until Element Is Visible    ${CART_DELETE_BUTTON}    ${TIMEOUT}
         Click Element    ${CART_DELETE_BUTTON}
         ${expected_count}=    Evaluate    ${delete_count} - 1
 
@@ -188,6 +189,7 @@ Verify Cart Line Total
 
 Increase Product Quantity In Cart
     [Documentation]    Increases the product quantity in the shopping cart
+    Wait Until Element Is Visible    ${CART_PRODUCT_QUANTITY}    ${TIMEOUT}
     ${current_quantity}=    Get Value    ${CART_PRODUCT_QUANTITY}
     ${new_quantity}=    Evaluate    int(${current_quantity}) + 1
     Press Keys    ${CART_PRODUCT_QUANTITY}    ARROW_UP
@@ -196,6 +198,7 @@ Increase Product Quantity In Cart
 Remove Product From Cart
     [Documentation]    Removes a product from the shopping cart
     ${product_name}=    Get Text    ${CART_PRODUCT_NAME}
+    Wait Until Element Is Visible    ${CART_DELETE_BUTTON}    ${TIMEOUT}
     Click Element    ${CART_DELETE_BUTTON}
     RETURN    ${product_name}
 
