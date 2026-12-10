@@ -1,5 +1,7 @@
 # EcoBlissBath — Automatisation des tests UI & API
 
+[![Robot Framework tests](https://github.com/inesktari/EcoBlissBathRobotFramework/actions/workflows/robot-tests.yml/badge.svg)](https://github.com/inesktari/EcoBlissBathRobotFramework/actions/workflows/robot-tests.yml)
+
 Projet d'automatisation des tests d'une application e-commerce de produits de beauté écoresponsables, réalisée dans le cadre d'un projet pédagogique OpenClassrooms.
 
 Ce dépôt présente mon travail avec **Robot Framework**, **SeleniumLibrary** et **RequestsLibrary**, dans une démarche qualité s'appuyant sur les principes ISTQB.
@@ -96,6 +98,18 @@ python -m robot --exclude known_issue tests/api/
 ```
 
 Les rapports `report.html`, `log.html` et `output.xml` sont générés automatiquement par Robot Framework.
+
+### Intégration continue (GitHub Actions)
+
+À chaque `push` sur `main` et à chaque pull request, un workflow GitHub Actions :
+
+1. installe Python et les dépendances de `requirements.txt` ;
+2. démarre l'application avec `docker compose` ;
+3. attend que le site et l'API répondent ;
+4. lance les **smoke tests** dans Chrome sans fenêtre (`headlesschrome`) ;
+5. publie le rapport Robot Framework (`report.html`, `log.html`) dans les *artifacts* du lancement.
+
+Le fichier du workflow est `.github/workflows/robot-tests.yml`. Il peut aussi être lancé à la main depuis l'onglet **Actions** (bouton *Run workflow*).
 
 ## Résultats et anomalies
 
