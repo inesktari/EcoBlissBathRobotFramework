@@ -8,7 +8,7 @@ Resource            ../resources/locators.resource
 
 *** Keywords ***
 Open Test Browser
-    [Documentation]    Opens the configured browser, with password manager popups disabled
+    [Documentation]    Opens the configured browser, with password manager popups disabled and a full HD window
     [Arguments]    ${url}
     ${browser}=    Evaluate    $BROWSER.lower()
     IF    $browser in ['chrome', 'headlesschrome']
@@ -19,11 +19,15 @@ Open Test Browser
     ELSE
         Open Browser    ${url}    ${BROWSER}
     END
+    IF    $browser.startswith('headless')
+        Set Window Size    1920    1080
+    ELSE
+        Maximize Browser Window
+    END
 
 Open EcoBlissBath Website
     [Documentation]    Opens EcoBlissBath website in the configured browser
     Open Test Browser    ${URL}
-    Maximize Browser Window
 
 Close Browser Session
     [Documentation]    Closes the active browser session
@@ -120,7 +124,6 @@ Open Cart
 Open Login Page
     [Documentation]    Navigate to the login page
     Open Test Browser    ${URL}#/login
-    Maximize Browser Window
 
 Go To Login Page
     [Documentation]    Navigates to the login page in the current browser session
