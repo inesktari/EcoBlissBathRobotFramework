@@ -106,7 +106,7 @@ Les rapports `report.html`, `log.html` et `output.xml` sont générés automatiq
 1. installe Python et les dépendances de `requirements.txt` ;
 2. démarre l'application avec `docker compose` ;
 3. attend que le site et l'API répondent ;
-4. lance les **smoke tests** dans Chrome sans fenêtre (`headlesschrome`) ;
+4. lance les **smoke tests** puis la **suite de régression complète** (UI et API) dans Chrome sans fenêtre (`headlesschrome`) ;
 5. publie le rapport Robot Framework (`report.html`, `log.html`) dans les *artifacts* du lancement.
 
 Le fichier du workflow est `.github/workflows/robot-tests.yml`. Il peut aussi être lancé à la main depuis l'onglet **Actions** (bouton *Run workflow*).

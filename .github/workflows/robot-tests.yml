@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  smoke-tests:
+  robot-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -41,7 +41,10 @@ jobs:
           exit 1
 
       - name: Run smoke tests
-        run: python -m robot --variable BROWSER:headlesschrome --include smoke --exclude known_issue --outputdir results tests/
+        run: python -m robot --variable BROWSER:headlesschrome --include smoke --exclude known_issue --outputdir results/smoke tests/
+
+      - name: Run regression tests (UI and API)
+        run: python -m robot --variable BROWSER:headlesschrome --exclude known_issue --exclude pending_stock_isolation --outputdir results/regression tests/
 
       - name: Upload Robot Framework report
         if: always()
