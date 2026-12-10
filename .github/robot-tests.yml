@@ -1,0 +1,55 @@
+name: Robot Framework tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Start the application with Docker
+        run: docker compose up --build -d
+
+      - name: Wait for the application to be ready
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8081/products > /dev/null && curl -sf http://localhost:8080 > /dev/null; then
+              echo "Application is ready"
+              exit 0
+            fi
+            echo "Waiting for the application ($i/60)..."
+            sleep 5
+          done
+          docker compose logs
+          exit 1
+
+      - name: Run smoke tests
+        run: python -m robot --variable BROWSER:headlesschrome --include smoke --exclude known_issue --outputdir results tests/
+
+      - name: Upload Robot Framework report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-report
+          path: results/
+
+      - name: Stop the application
+        if: always()
+        run: docker compose down
