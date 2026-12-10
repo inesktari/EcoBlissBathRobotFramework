@@ -113,7 +113,14 @@ Le fichier du workflow est `.github/workflows/robot-tests.yml`. Il peut aussi ê
 
 ## Résultats et anomalies
 
-**Smoke tests : 4 PASS / 4**
+**Smoke tests : 4 PASS / 4**  
+**Régression UI & API : 45 PASS / 45**
+
+Sur les 53 scénarios automatisés, 45 sont exécutés en régression. Les 8 autres sont conservés avec les tags `known_issue` ou `pending_stock_isolation` : ils documentent des anomalies déjà identifiées et sont exclus du lancement pour ne pas masquer d'éventuelles régressions.
+
+![Rapport Robot Framework de la suite de régression : tous les tests passent](docs/robot-report-regression.png)
+
+*Rapport généré par GitHub Actions à chaque push.*
 
 Les tests ont permis d'identifier et de documenter **7 anomalies**, notamment :
 - Acceptation de codes postaux alphabétiques.

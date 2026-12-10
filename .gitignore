@@ -2,6 +2,7 @@ mysql/
 .vscode/
 results/
 *.png
+!docs/*.png
 log.html
 report.html
 output.xml
