@@ -129,6 +129,20 @@ Les tests ont permis d'identifier et de documenter **7 anomalies**, notamment :
 
 Les tests associés aux anomalies connues sont conservés avec les tags `known_issue` et `issue_N`.
 
+### Anomalies détectées
+
+| N° | Anomalie | Comportement attendu | Comportement observé | Test associé | Gravité |
+|----|----------|----------------------|----------------------|--------------|---------|
+| [#1](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/1) | Connexion sans jeton de rafraîchissement | La réponse contient `token` et `refresh_token` | `refresh_token` absent de la réponse | `Login With Valid Credentials Returns Tokens` | Mineure |
+| [#2](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/2) | Code postal alphabétique accepté | Le formulaire de commande refuse un code postal non numérique | La commande est acceptée avec un code postal alphabétique | `Logged In User Cannot Submit Order With Alphabetic Zip Code` | Moyenne |
+| [#3](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/3) | Produit en rupture de stock ajoutable au panier | Le bouton « Ajouter au panier » est désactivé quand le stock est ≤ 0 | Le bouton reste actif | `Out Of Stock Products Cannot Be Added To Cart` | Majeure |
+| [#4](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/4) | Quantité zéro acceptée | Impossible d'ajouter un produit avec une quantité de 0 | L'ajout est accepté | `User Cannot Add Zero Quantity To Cart` | Moyenne |
+| [#5](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/5) | Utilisateur courant sans authentification | HTTP 401 | HTTP 500 | `Get Current User Without Authentication Returns Status 401` | Majeure |
+| [#6](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/6) | Validation de commande sans authentification | HTTP 401 | HTTP 500 | `Validate Order Without Authentication Returns Status 401` | Majeure |
+| [#7](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/7) | Plus de 20 unités d'un produit acceptées | L'API rejette la requête (erreur client 4xx) | La quantité est acceptée | `Add Product With Quantity Above 20 Returns Client Error` | Moyenne |
+
+*Gravité évaluée selon l'impact fonctionnel : **Majeure** (règle métier ou robustesse compromise), **Moyenne** (comportement incorrect avec contournement possible), **Mineure** (écart sans impact direct pour l'utilisateur).*
+
 **[Consulter les anomalies sur GitHub](https://github.com/inesktari/EcoBlissBathRobotFramework/issues)**
 
 ## Démarche QA
