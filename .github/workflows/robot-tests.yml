@@ -44,7 +44,7 @@ jobs:
         run: python -m robot --variable BROWSER:headlesschrome --include smoke --exclude known_issue --outputdir results/smoke tests/
 
       - name: Run regression tests (UI and API)
-        run: python -m robot --variable BROWSER:headlesschrome --exclude known_issue --exclude pending_stock_isolation --outputdir results/regression tests/
+        run: python -m robot --variable BROWSER:headlesschrome --exclude known_issue --outputdir results/regression tests/
 
       - name: Upload Robot Framework report
         if: always()

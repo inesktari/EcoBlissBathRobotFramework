@@ -82,13 +82,13 @@ python -m robot --include smoke --exclude known_issue tests/
 ### Régression UI & API
 
 ```bash
-python -m robot --exclude known_issue --exclude pending_stock_isolation tests/
+python -m robot --exclude known_issue tests/
 ```
 
 ### Tests UI uniquement
 
 ```bash
-python -m robot --exclude known_issue --exclude pending_stock_isolation tests/ui/
+python -m robot --exclude known_issue tests/ui/
 ```
 
 ### Tests API uniquement
@@ -116,7 +116,7 @@ Le fichier du workflow est `.github/workflows/robot-tests.yml`. Il peut aussi ê
 **Smoke tests : 4 PASS / 4**  
 **Régression UI & API : 45 PASS / 45**
 
-Sur les 53 scénarios automatisés, 45 sont exécutés en régression. Les 8 autres sont conservés avec les tags `known_issue` ou `pending_stock_isolation` : ils documentent des anomalies déjà identifiées et sont exclus du lancement pour ne pas masquer d'éventuelles régressions.
+Sur les 53 scénarios automatisés, 45 sont exécutés en régression. Les 8 autres portent le tag `known_issue` : ils documentent des anomalies déjà identifiées et sont exclus du lancement pour ne pas masquer d'éventuelles régressions.
 
 ![Rapport Robot Framework de la suite de régression : tous les tests passent](docs/robot-report-regression.png)
 
@@ -139,7 +139,7 @@ Les tests associés aux anomalies connues sont conservés avec les tags `known_i
 | [#4](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/4) | Quantité zéro acceptée | Impossible d'ajouter un produit avec une quantité de 0 | L'ajout est accepté | `User Cannot Add Zero Quantity To Cart` | Moyenne |
 | [#5](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/5) | Utilisateur courant sans authentification | HTTP 401 | HTTP 500 | `Get Current User Without Authentication Returns Status 401` | Majeure |
 | [#6](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/6) | Validation de commande sans authentification | HTTP 401 | HTTP 500 | `Validate Order Without Authentication Returns Status 401` | Majeure |
-| [#7](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/7) | Plus de 20 unités d'un produit acceptées | L'API rejette la requête (erreur client 4xx) | La quantité est acceptée | `Add Product With Quantity Above 20 Returns Client Error` | Moyenne |
+| [#7](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/7) | Plus de 20 unités d'un produit acceptées | L'API rejette la requête (erreur client 4xx) | La quantité est acceptée (API et interface), la commande peut être validée | `Add Product With Quantity Above 20 Returns Client Error` (API) et `User Cannot Add Quantity Above Maximum To Cart` (UI) | Moyenne |
 
 *Gravité évaluée selon l'impact fonctionnel : **Majeure** (règle métier ou robustesse compromise), **Moyenne** (comportement incorrect avec contournement possible), **Mineure** (écart sans impact direct pour l'utilisateur).*
 
