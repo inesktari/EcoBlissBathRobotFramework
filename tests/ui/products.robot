@@ -61,7 +61,7 @@ User Cannot Add Negative Quantity To Cart
 
 User Cannot Add Quantity Above Maximum To Cart
     [Documentation]    Verify that more than 20 units of the same product cannot be added at once.
-    [Tags]    pending_stock_isolation
+    [Tags]    known_issue    issue_7
     Login As Valid User
     ${product_name}    ${product_url}=    Open First Available Product
     Enter Product Quantity    21
