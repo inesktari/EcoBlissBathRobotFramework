@@ -122,7 +122,7 @@ Sur les 53 scénarios automatisés, 45 sont exécutés en régression. Les 8 aut
 
 *Rapport généré par GitHub Actions à chaque push.*
 
-Les tests ont permis d'identifier et de documenter **7 anomalies**, notamment :
+Les tests ont permis d'identifier et de documenter **8 anomalies**, notamment :
 - Acceptation de codes postaux alphabétiques.
 - Gestion incorrecte des stocks et des quantités.
 - Erreurs HTTP 500 lors d'accès API non authentifiés.
@@ -140,8 +140,9 @@ Les tests associés aux anomalies connues sont conservés avec les tags `known_i
 | [#5](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/5) | Utilisateur courant sans authentification | HTTP 401 | HTTP 500 | `Get Current User Without Authentication Returns Status 401` | Majeure |
 | [#6](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/6) | Validation de commande sans authentification | HTTP 401 | HTTP 500 | `Validate Order Without Authentication Returns Status 401` | Majeure |
 | [#7](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/7) | Plus de 20 unités d'un produit acceptées | L'API rejette la requête (erreur client 4xx) | La quantité est acceptée (API et interface), la commande peut être validée | `Add Product With Quantity Above 20 Returns Client Error` (API) et `User Cannot Add Quantity Above Maximum To Cart` (UI) | Moyenne |
+| [#8](https://github.com/inesktari/EcoBlissBathRobotFramework/issues/8) | Quantité supérieure au stock acceptée, stock négatif | La quantité demandée est refusée si elle dépasse le stock ; le stock ne devient jamais négatif | La quantité est acceptée, la commande est validée et le stock passe à -1 | Vérification manuelle (non automatisée) | Majeure |
 
-*Gravité évaluée selon l'impact fonctionnel : **Majeure** (règle métier ou robustesse compromise), **Moyenne** (comportement incorrect avec contournement possible), **Mineure** (écart sans impact direct pour l'utilisateur).*
+*Gravité évaluée selon l'impact fonctionnel : **Majeure** (règle métier ou robustesse compromise), **Moyenne** (comportement incorrect avec contournement possible), **Mineure** (écart sans impact direct pour l'utilisateur). Elle correspond aux étiquettes `severity:` des tickets.*
 
 **[Consulter les anomalies sur GitHub](https://github.com/inesktari/EcoBlissBathRobotFramework/issues)**
 
