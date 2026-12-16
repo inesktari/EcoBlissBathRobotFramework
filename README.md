@@ -15,6 +15,9 @@ L'application EcoBlissBath (dossiers `backend/` et `frontend/`) a été fournie 
 **Mon travail personnel se trouve dans :**
 - `tests/` : les scénarios automatisés UI et API
 - `resources/` : les mots-clés réutilisables, les locators et les variables
+- `.github/workflows/` : le pipeline d'intégration continue (GitHub Actions)
+- `docs/` : le [plan de test](docs/plan-de-test.md)
+- `requirements.txt` : les dépendances Python du projet
 
 Ce projet reprend un exercice déjà réalisé avec Cypress pendant ma formation, que j'ai ici entièrement refait avec Robot Framework.
 
